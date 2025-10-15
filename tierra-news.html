@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>🌍 Tierra News – Changelog del Planeta</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.cdnfonts.com/css/minecraftia" rel="stylesheet">
+
+  <style>
+    :root{
+      --mc-green: #55ff55;
+      --bg-dark: #0b0f19;
+      --card-bg: #27272a;
+      --border: #3f3f46;
+    }
+    body{
+      background: var(--bg-dark);
+      font-family: 'Minecraftia', cursive;
+      image-rendering: pixelated;
+    }
+    .pixel-border{
+      border: 2px solid var(--border);
+      box-shadow: 0 0 0 1px #000;
+    }
+    .mc-btn{
+      background: var(--mc-green);
+      color: #000;
+      padding: .35rem .75rem;
+      font-size: .65rem;
+      border-bottom: 2px inset #2a7d2a;
+      border-right: 2px inset #2a7d2a;
+      border-top: 2px inset #afffafff;
+      border-left: 2px inset #afffafff;
+    }
+    .mc-btn:active{
+      border: 2px inset #000;
+    }
+    .fade-up{
+      animation: fadeInUp .6s ease forwards;
+      opacity: 0;
+    }
+    @keyframes fadeInUp{
+      from{opacity:0;transform:translateY(30px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    /* Modal fondo sólido */
+    #modal{
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg-dark);
+      z-index: 50;
+    }
+    #modalContent{
+      background: var(--card-bg);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+  </style>
+<base target="_blank">
+</head>
+
+<body class="text-gray-100">
+
+  <!-- HEADER -->
+  <header class="bg-black/30 backdrop-blur-sm border-b border-[var(--border)] sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl md:text-3xl text-[var(--mc-green)]">🌍 Tierra News</h1>
+        <p class="text-xs text-gray-400">Changelog oficial del planeta</p>
+      </div>
+      <div class="flex gap-2 text-xs">
+        <button class="mc-btn" onclick="filterType('ALL')">ALL</button>
+        <button class="mc-btn" onclick="filterType('Official')">Official</button>
+        <button class="mc-btn" onclick="filterType('Beta')">Beta</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SEARCH -->
+  <section class="max-w-5xl mx-auto px-4 pt-4">
+    <input id="searchBar" type="text" placeholder="🔍 Buscar update (ej. clima, crypto, luna...)"
+      class="w-full px-4 py-2 bg-gray-900 border border-[var(--border)] rounded text-white placeholder-gray-500 focus:outline-none focus:border-[var(--mc-green)]">
+  </section>
+
+  <!-- UPDATES -->
+  <main id="updatesBox" class="max-w-5xl mx-auto px-4 py-6 grid gap-6">
+    <!-- Se llena con JS -->
+  </main>
+
+  <!-- MODAL -->
+  <div id="modal" onclick="closeModal(event)">
+    <div id="modalContent" class="m-auto mt-10 w-11/12 max-w-3xl pixel-border rounded-lg p-6" onclick="event.stopPropagation()">
+      <!-- Contenido dinámico -->
+    </div>
+  </div>
+
+<script>
+/* ======  DATOS REALES (Oct 2025)  ====== */
+const UPDATES = [
+  {
+    id: 'official1',
+    type: 'Official',
+    version: 'Tierra 1.21.9',
+    codename: 'The Copper Age',
+    date: '2025-10-14',
+    emoji: '🤖',
+    highlights: [
+      'Sistema climático en modo extremo: Septiembre rompió récords de calor',
+      'Ártico en mínimos históricos: rutas polares desbloqueadas antes de tiempo',
+      'Temperatura Global: +1,8 °C sobre niveles preindustriales → dificultad: Hardcore',
+      'Demanda de cobre disparada → como si hubieran desbloqueado “Redstone Avanzado IRL”',
+      'Zonas tropicales muestran señales de “bioma colapsando” – puntos de no retorno activándose'
+    ],
+    sections:{
+      '🌡️ Weather & Climate System':[
+        '2025 se perfila como el 2.º o 3.º año más caluroso de la historia',
+        'Cambio de fase ENSO: se desactiva El Niño y se activa modo Neutral / ligera La Niña → lluvias desiguales y sequías inesperadas',
+        'Alertas activadas en arrecifes, bosques y casquetes polares por sobrecalentamiento',
+        'Nuevos sistemas de monitoreo climático global desplegados — versión “Climate Radar v2.0”'
+      ],
+      '🏛️ Política y Eventos Globales':[
+        'Pacto Climático Global firmado por 60 países → objetivos renovados de reducción de emisiones para 2035',
+        'Nuevas sanciones internacionales contra sectores contaminantes y deforestación ilegal',
+        'Brasil mejora su sistema DETER → caída en deforestación ilegal localizada y crímenes ambientales',
+        '7 elecciones presidenciales este mes → reconfiguración parcial del “mapa diplomático” mundial'
+      ],
+      '🎶 Top Colombia Viral Playlist (Octubre 2025)':[
+        '🥇 COMO OREO – Blessd, Fuerza Regida, Ovy On The Drums → 280 687',
+        '🥈 La Plena – W Sound 05 – W Sound, Beéle, Ovy On The Drums → 220 998',
+        '🥉 YOGURCITO REMIX – Blessd, Anuel AA, Yan Block, Luar La L, Kris R., ROA → 186 407',
+        'no tiene sentido – Beéle → 176 340',
+        'quédate – Beéle → 163 516',
+        'Hiekka – Nicky Jam, Beéle → 160 543',
+        'YOGURCITO – Blessd → 158 719',
+        'mi refe – Beéle, Ovy On The Drums → 156 797',
+        'top diesel – Beéle → 153 194',
+        'Ba Ba Bad Remix – Kybba, Sean Paul, Ryan Castro, Busy Signal → 146 817',
+        '🎧 Beéle y Blessd siguen dominando el mapa musical de Colombia como si fueran los bosses del servidor'
+      ],
+      '📈 Tendencias Globales':[
+        '“Vacuna anti-edad” mantiene hype en buscadores (+400 %)',
+        'Cobre en máximo histórico de ventas → “Redstone IRL” desbloqueado',
+        'TikTok Challenge #AshSkyChallenge llega a 2.5 B de vistas',
+        'Crecen tendencias de “arquitectura regenerativa” y “ciudades cero fósil”'
+      ],
+      '🌿 Ecosystem Update':[
+        'Amazonía pierde 1000 campos de fútbol diarios 🌳',
+        'Deforestación +27 % vs. 2024 → lluvias caen 75 % en estación seca',
+        'Nueva especie de árbol gigante descubierta en Perú (35 m)',
+        '27 especies nuevas registradas en expediciones recientes',
+        'Abejas: población cae 30 % adicional → alerta para cultivos globales'
+      ]
+    }
+  },
+  {
+    id: 'beta1',
+    type: 'Beta',
+    version: 'Tierra 25w42a',
+    codename: 'Autumn Chaos Preview',
+    date: '2025-10-01',
+    emoji: '🧪',
+    highlights: [
+      'Sistema climático dinámico mejorado (Beta) → tormentas intensas en horas',
+      'Modo Inteligencia Colectiva → más países colaboran en proyectos científicos',
+      'Regeneración de Ecosistemas (en prueba) → drones sembradores en Amazonía',
+      'Temperatura global subida temporalmente a +1,9 °C → modo estrés ambiental activado'
+    ],
+    sections:{
+      '🌡️ Beta Climate Adjustments':[
+        'Cambios térmicos de más de 15 °C en un solo día → “Clima Caótico” activado',
+        'Patrones de lluvia impredecibles en zonas ecuatoriales',
+        'Nuevos centros de IA climática y simuladores globales entran en funcionamiento'
+      ],
+      '🧠 Experimental Features':[
+        'Datos de millones de sensores naturales alimentan modelos en tiempo real',
+        'Bioplásticos biodegradables de nueva generación en fase de ensayo en 5 países',
+        'Proyectos de “ciudades verdes beta” arrancan en Europa, Latinoamérica y Asia'
+      ],
+      '🎶 Beta Playlist – Colombia Top (Ajustes)':[
+        '📌 Se mantienen “COMO OREO” 🥇 y “La Plena” 🥈 como las canciones más escuchadas en fase beta',
+        '🚀 “Hiekka” sube posiciones gracias al boost Nicky Jam x Beéle',
+        '📉 “top diesel” baja en el ranking ligeramente pero sigue en el top 10'
+      ],
+      '📈 Experimental Trends':[
+        'Pruebas sociales en curso: se mide cómo reacciona la población a tecnologías “anti-edad” y bioinnovaciones',
+        'Plataformas sociales testean nuevos algoritmos para frenar desinformación climática → Social Patch v2.1',
+        'Aumento de interés en agricultura regenerativa urbana → comunidades en ciudades comienzan a plantar en techos y calles'
+      ],
+      '🌍 Beta Summary':[
+        '🌐 El servidor Tierra está en modo Beta Experimental',
+        'Se están probando sistemas climáticos más caóticos, cooperación tecnológica avanzada y regeneración ecológica rápida',
+        'Los desarrolladores (o sea, nosotros 👀) deben reportar bugs como: contaminación excesiva, desigualdad y eventos extremos no controlados',
+        '📝 Nota de los Devs: “Esta versión beta tiene como objetivo preparar a la comunidad global para escenarios más complejos. Las acciones colectivas durante esta etapa influirán directamente en las próximas actualizaciones oficiales 🌱⚡”'
+      ]
+    }
+  }
+];
+
+/* ======  RENDER  ====== */
+const updatesBox = document.getElementById('updatesBox');
+const searchBar = document.getElementById('searchBar');
+const modal = document.getElementById('modal');
+const modalContent = document.getElementById('modalContent');
+let currentFilter = 'ALL';
+
+function render(list){
+  updatesBox.innerHTML = list.map((u,i)=>`
+    <article onclick="openModal('${u.id}')" class="fade-up bg-[var(--card-bg)] pixel-border rounded-lg p-5 flex items-center justify-between cursor-pointer hover:scale-[1.01] transition-transform" style="animation-delay:${i*0.1}s">
+      <div class="flex items-center gap-4">
+        <div class="text-5xl">${u.emoji}</div>
+        <div>
+          <h2 class="text-lg font-bold text-[var(--mc-green)]">${u.version}</h2>
+          <p class="text-sm text-gray-300 italic">"${u.codename}"</p>
+          <span class="text-xs text-gray-400">${u.date}</span>
+        </div>
+      </div>
+      <div class="text-3xl">📑</div>
+    </article>
+  `).join('');
+}
+
+function openModal(id){
+  const u = UPDATES.find(x=>x.id===id);
+  modalContent.innerHTML = `
+    <header class="mb-4">
+      <span class="text-xs px-2 py-0.5 bg-black/50 rounded">${u.type}</span>
+      <h2 class="text-2xl text-[var(--mc-green)] mt-2">${u.version}</h2>
+      <p class="text-gray-300 italic">"${u.codename}"</p>
+      <p class="text-xs text-gray-500">${u.date}</p>
+    </header>
+
+    <h3 class="text-sm font-semibold mb-2">✨ Highlights</h3>
+    <ul class="list-disc ml-6 space-y-1 text-sm mb-4">
+      ${u.highlights.map(h=>`<li>${h}</li>`).join('')}
+    </ul>
+
+    ${Object.entries(u.sections).map(([k,v])=>`
+      <h4 class="text-sm font-semibold mt-3 mb-1">${k}</h4>
+      <ul class="list-disc ml-6 space-y-1 text-xs text-gray-300">
+        ${v.map(it=>`<li>${it}</li>`).join('')}
+      </ul>
+    `).join('')}
+  `;
+  modal.style.display = 'block';
+}
+
+function closeModal(e){
+  if(e.target.id==='modal') modal.style.display = 'none';
+}
+
+function filter(){
+  const s = searchBar.value.toLowerCase();
+  const f = currentFilter;
+  const filtered = UPDATES.filter(u=>{
+    if(f!=='ALL' && u.type!==f) return false;
+    if(s && !JSON.stringify(u).toLowerCase().includes(s)) return false;
+    return true;
+  });
+  render(filtered);
+}
+
+function filterType(t){
+  currentFilter = t;
+  filter();
+}
+
+searchBar.addEventListener('input', filter);
+filter(); // init
+</script>
+</body>
+</html>
